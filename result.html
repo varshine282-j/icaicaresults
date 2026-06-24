@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Institute of Chartered Accountants of India - Results</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #000000;
+        }
+        .top-sky-band { background-color: #003366; height: 10px; width: 100%; }
+        
+        /* Exact color matching from your screenshot */
+        .main-icai-bar {
+            background-color: #9A007A; 
+            padding: 15px 10px;
+            border-bottom: 3px solid #ffcc00;
+            text-align: center;
+        }
+        .main-icai-bar h1 { color: #ffffff; margin: 0; font-size: 17px; font-weight: bold; }
+        .main-icai-bar p { color: #ffffcc; margin: 4px 0 0 0; font-size: 13px; }
+        
+        .page-content-wrapper { max-width: 700px; margin: 15px auto; padding: 0 10px; }
+        .portal-headline { font-size: 15px; color: #9A007A; font-weight: bold; text-align: center; margin-bottom: 15px; text-transform: uppercase; }
+        .input-panel-frame { border: 1px solid #9A007A; background-color: #fdf5fc; border-radius: 4px; padding: 15px; }
+        .panel-heading-title { background-color: #b82b94; color: #ffffff; margin: -15px -15px 15px -15px; padding: 6px 10px; font-size: 13px; font-weight: bold; }
+        
+        .row-item { display: flex; align-items: center; margin-bottom: 10px; }
+        .row-item label { width: 45%; font-size: 13px; font-weight: bold; color: #52003f; text-align: right; padding-right: 15px; }
+        .row-item .input-field-wrapper { width: 55%; }
+        .row-item input[type="text"] { width: 140px; padding: 4px 6px; border: 1px solid #b82b94; font-size: 13px; }
+        
+        .captcha-container { display: inline-flex; align-items: center; gap: 8px; }
+        .captcha-visual-box {
+            background-color: #e5e5e5; color: #3b5998; font-style: italic; font-weight: bold; font-size: 16px; letter-spacing: 4px; padding: 4px 10px; border: 1px solid #b3b3b3; font-family: monospace;
+        }
+        .btn-center-row { text-align: center; margin-top: 15px; }
+        .icai-action-btn { background: #9A007A; border: 1px solid #7a0060; color: white; padding: 6px 20px; font-size: 13px; cursor: pointer; font-weight: bold; border-radius: 3px; }
+        .icai-action-btn:active { background: #7a0060; }
+        
+        #validation-error { color: #cc0000; font-weight: bold; font-size: 13px; text-align: center; margin: 10px 0; display: none; }
+        
+        /* Direct Webpage Embed Image Container */
+        #result-layout-output { display: none; margin-top: 25px; text-align: center; }
+        .result-photo {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #9A007A;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-sky-band"></div>
+<div class="main-icai-bar">
+    <h1>The Institute of Chartered Accountants of India</h1>
+    <p>Examination Results, May 2026</p>
+</div>
+
+<div class="page-content-wrapper">
+    <div class="portal-headline">Intermediate Examination Results, May 2026</div>
+    
+    <div class="input-panel-frame" id="input-panel">
+        <div class="panel-heading-title">Enter Verification Data</div>
+        <form id="icai-search-form">
+            <div class="row-item">
+                <label for="roll-no">Roll Number</label>
+                <div class="input-field-wrapper">
+                    <input type="text" id="roll-no" value="330878" maxlength="6" required>
+                </div>
+            </div>
+            <div class="row-item">
+                <label for="reg-no">Registration No.</label>
+                <div class="input-field-wrapper">
+                    <input type="text" id="reg-no" value="SRO0861496" required>
+                </div>
+            </div>
+            <div class="row-item">
+                <label for="captcha-input">Enter Text Image</label>
+                <div class="input-field-wrapper captcha-container">
+                    <input type="text" id="captcha-input" value="8F2K" style="width: 75px;" maxlength="4" required>
+                    <div id="captcha-visual" class="captcha-visual-box">8F2K</div>
+                </div>
+            </div>
+            <div class="btn-center-row">
+                <button type="submit" class="icai-action-btn">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="validation-error">The Roll Number, Registration Number, or Captcha value is incorrect.</div>
+
+    <!-- The exact image layout from your screenshot will embed right here on submit -->
+    <div id="result-layout-output">
+        <img id="result-image" class="result-photo" src="" alt="Scorecard Loading...">
+    </div>
+</div>
+
+<script>
+const secureDatabase = {
+    "330878": {
+        reg: "SRO0861496",
+        // Direct, non-expiring image link derived from your Google Drive upload
+        imageUrl: "https://googleusercontent.com"
+    }
+};
+
+document.getElementById('icai-search-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const roll = document.getElementById('roll-no').value.trim();
+    const reg = document.getElementById('reg-no').value.trim().toUpperCase();
+    const captcha = document.getElementById('captcha-input').value.trim().toUpperCase();
+    
+    const inputPanel = document.getElementById('input-panel');
+    const outputDiv = document.getElementById('result-layout-output');
+    const errDiv = document.getElementById('validation-error');
+    const photoElement = document.getElementById('result-image');
+    
+    outputDiv.style.display = 'none';
+    errDiv.style.display = 'none';
+
+    if (secureDatabase[roll] && secureDatabase[roll].reg === reg && captcha === "8F2K") {
+        const student = secureDatabase[roll];
+        
+        // This instantly assigns the direct cloud link format to display your screenshot on the page
+        photoElement.src = student.imageUrl;
+        
+        // Hide input fields box and show the scorecard image container layout
+        inputPanel.style.display = 'none';
+        outputDiv.style.display = 'block';
+    } else {
+        errDiv.style.display = 'block';
+    }
+});
+</script>
+
+</body>
+</html>
